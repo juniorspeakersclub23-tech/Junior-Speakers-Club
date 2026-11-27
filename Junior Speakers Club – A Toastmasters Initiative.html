@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Junior Speakers Club – A Toastmasters Initiative</title>
+<style>
+:root{
+  --bg:#fff8ee;--surface:#ffffff;--text:#1d2340;--muted:#59627f;--line:#eadfcb;
+  --blue:#004165;--maroon:#772432;--gold:#f2c94c;--nav:#ffffff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1424;--surface:#192038;--text:#f1f3fb;--muted:#aab3cf;--line:#2c3556;--blue:#8ec9ee;--maroon:#f19aa9;--nav:#141a2e;}}
+:root[data-theme="dark"]{--bg:#0f1424;--surface:#192038;--text:#f1f3fb;--muted:#aab3cf;--line:#2c3556;--blue:#8ec9ee;--maroon:#f19aa9;--nav:#141a2e;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Trebuchet MS","Segoe UI",Arial,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:30}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);border-bottom:3px solid var(--gold);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+nav b{color:var(--maroon);font-size:1.05rem}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{display:block;padding:8px 12px;border-radius:999px;color:var(--text);text-decoration:none;font-size:.92rem;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--gold);color:#1d2340;outline:none}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:76px 0 90px;background:linear-gradient(135deg,#004165,#5b2a86 55%,#c2410c)}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;margin:10px 0 12px}
+.hero p{max-width:34em;margin:0 auto 12px;font-size:1.15rem}
+.word{display:inline-block;min-width:4.6em;color:#ffe27a;transition:opacity .3s,transform .3s}
+.word.out{opacity:0;transform:translateY(10px)}
+.mic{font-size:4.5rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+.bub{position:absolute;border-radius:50%;opacity:.18;background:#fff;animation:bob 6s ease-in-out infinite}
+.b1{width:120px;height:120px;left:6%;top:18%}.b2{width:70px;height:70px;right:10%;top:12%;animation-delay:1s}.b3{width:160px;height:160px;right:-30px;bottom:-40px;animation-delay:2s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;margin-top:14px;padding:13px 26px;border-radius:999px;background:#ffe27a;color:#1d2340;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.25);outline:none}
+section{padding:52px 0}
+h2{font-size:1.9rem;margin:0 0 6px;color:var(--blue)}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin-top:8px;background:linear-gradient(90deg,#e4572e,#ffc914,#17bebb,#7b4bff)}
+.sub{color:var(--muted);margin:0 0 24px}
+p{max-width:42em}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0;padding:0;list-style:none}
+.card{background:var(--surface);border-radius:18px;padding:18px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.14)}
+.fact{border-top:6px solid var(--c,#e4572e)}.fact .ic{font-size:2rem}.fact b{display:block;color:var(--maroon)}
+.rise button{all:unset;display:block;width:100%;cursor:pointer;text-align:center;border-radius:18px;padding:22px 14px;background:var(--c);color:var(--t);transition:transform .25s,box-shadow .25s;min-height:190px}
+.rise button:hover,.rise button:focus-visible{transform:rotate(-2deg) scale(1.05);box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.rise .l{font-size:4rem;font-weight:800;line-height:1;display:block}
+.rise b{display:block;font-size:1.2rem;margin:6px 0}
+.rise .d{display:block;font-size:.95rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s}
+.rise button.open .d{max-height:120px;opacity:1}
+.rise .hint{font-size:.8rem;opacity:.85}
+.off{text-align:center}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:#fff;background:var(--c);transition:transform .4s}
+.off:hover .av{transform:rotate(360deg) scale(1.1)}
+.off b{display:block;color:var(--maroon)}
+.off button{all:unset;display:block;width:100%;cursor:pointer;text-align:center;border-radius:14px}
+.off button:focus-visible{outline:3px solid var(--maroon);outline-offset:4px}
+.off .d{display:block;font-size:.92rem;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s,margin .35s}
+.off button.open .d{max-height:200px;opacity:1;margin-top:10px}
+@media (hover:hover){.off:hover .d{max-height:200px;opacity:1;margin-top:10px}}
+.off .hint{display:block;font-size:.78rem;color:var(--muted);margin-top:6px}
+.logo{width:130px;height:auto;border-radius:18px;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);margin-bottom:6px}
+.counselor{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-left:8px solid #7b4bff;padding:22px}
+.counselor .av{margin:0;width:84px;height:84px;font-size:2.2rem;--c:#7b4bff;flex:none}
+.counselor h3{margin:0;color:var(--maroon);font-size:1.4rem}
+.counselor .role{color:var(--blue);font-weight:700}
+.counselor p{margin:6px 0 0}
+.contact h2::after{margin-left:auto;margin-right:auto}
+.together{margin-top:36px;text-align:center}
+.together h3{font-size:clamp(1.9rem,6vw,2.8rem);margin:0 0 6px;display:flex;align-items:center;justify-content:center;gap:12px}
+.together .tw{color:var(--maroon);background:linear-gradient(90deg,#e4572e,#d99a00,#17bebb,#7b4bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.together .hd{animation:squeeze 2s ease-in-out infinite}
+.chain{display:flex;align-items:center;justify-content:center}
+.chain .ch{width:clamp(50px,14vw,76px);height:clamp(50px,14vw,76px);border-radius:50%;display:grid;place-items:center;font-size:clamp(1.5rem,5vw,2.3rem);font-weight:800;background:var(--c);color:var(--t);box-shadow:0 6px 16px rgba(0,0,0,.2);transition:transform .3s}
+.chain:hover .ch{transform:scale(1.1)}
+.chain .hand{font-size:clamp(1.3rem,4.5vw,2rem);margin:0 -3px;z-index:1;animation:squeeze 2s ease-in-out infinite}
+@keyframes squeeze{50%{transform:scale(1.25)}}
+.together p{margin:14px auto 0;color:var(--muted)}
+.credits{text-align:center;padding-top:44px;padding-bottom:20px}
+.credits h2::after{margin-left:auto;margin-right:auto}
+.credits .sub{margin:0 auto 22px;font-weight:700;color:var(--maroon)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin:0;padding:0}
+.chips li{padding:8px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);border-bottom:4px solid var(--c,#e4572e);transition:transform .2s}
+.chips li:hover{transform:translateY(-3px)}
+.chips li:nth-child(5n+1){--c:#e4572e}.chips li:nth-child(5n+2){--c:#17bebb}.chips li:nth-child(5n+3){--c:#f59f00}.chips li:nth-child(5n+4){--c:#7b4bff}.chips li:nth-child(5n+5){--c:#2f9e44}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.95rem}
+.h3{margin:30px 0 14px;color:var(--maroon);font-size:1.25rem}
+.ph{color:var(--muted);font-style:italic}
+.contact{background:linear-gradient(135deg,#004165,#5b2a86);color:#fff;border-radius:24px;padding:36px 24px;text-align:center}
+.contact h2{color:#fff}.contact p{margin:10px auto}
+.ig{color:#ffe27a;font-weight:700}
+.ig:hover,.ig:focus-visible{text-decoration:underline;outline:none}
+footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>🎤 Junior Speakers Club</b>
+<ul><li><a href="#about">About</a></li><li><a href="#values">Values</a></li><li><a href="#meetings">Meetings</a></li><li><a href="#officers">Officers</a></li><li><a href="#counselor">Counselor</a></li><li><a href="#flow">How it works</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<header class="hero">
+  <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
+  <div class="wrap">
+    <img class="logo" src="data:image/jpeg;base64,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" alt="Toastmasters International logo" width="130">
+    <h1>Junior Speakers Club</h1>
+    <div class="badges"><span class="badge">Club No. 5483828</span><span class="badge">District 82</span></div>
+    <p>A Toastmasters initiative where young voices learn to <span class="word" id="word">speak</span> with confidence.</p>
+    <a class="btn" href="#meetings">Come to a meeting</a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about" class="rv">
+    <h2>About Toastmasters</h2>
+    <p class="sub">Where voices grow.</p>
+    <p>Toastmasters International is a non-profit organization founded by Dr. Ralph C. Smedley, with one purpose: to improve communication and leadership skills around the world.</p>
+    <p>Our Gavel Club follows that mission. Members learn by doing: giving short speeches, receiving kind and useful feedback, and taking on meeting roles.</p>
+  </section>
+  <section id="values" class="rv">
+    <h2>Our core values</h2>
+    <p class="sub">Tap a card to see what it means.</p>
+    <ul class="grid rise" id="rise"></ul>
+    <div class="together">
+      <h3><span class="hd" aria-hidden="true">🤝</span><span class="tw">Together</span><span class="hd" aria-hidden="true">🤝</span></h3>
+      <p>Four values, one team. Together we RISE.</p>
+    </div>
+  </section>
+  <section id="meetings" class="rv">
+    <h2>Meetings</h2>
+    <p class="sub">Visitors are always welcome.</p>
+    <ul class="grid">
+      <li class="card fact" style="--c:#17bebb"><span class="ic">🗓️</span><b>When</b>Every other Sunday (fortnightly)</li>
+      <li class="card fact" style="--c:#e4572e"><span class="ic">📍</span><b>Where</b>Tanishq, Anna Nagar, Chennai</li>
+    </ul>
+  </section>
+  <section id="officers" class="rv">
+    <h2>Club officers</h2>
+    <p class="sub">Meet the team that runs our club. Tap a card to see what each role does.</p>
+    <ul class="grid" id="officers-list"></ul>
+  </section>
+  <section id="counselor" class="rv">
+    <h2>Our counselor</h2>
+    <p class="sub">The mentor who guides our club.</p>
+    <div class="card counselor">
+      <span class="av" aria-hidden="true">M</span>
+      <div>
+        <h3>DTM Mythili Srinivasan</h3>
+        <span class="role">Club Counselor</span>
+        <p>Guides and supports our members and officers, and helps the club grow stronger with every meeting.</p>
+      </div>
+    </div>
+  </section>
+  <section id="flow" class="rv">
+    <h2>How our meeting works</h2>
+    <p class="sub">Every meeting has a team of role players and three main segments. Tap a card to learn more.</p>
+    <h3 class="h3">Key people at every meeting</h3>
+    <ul class="grid" id="roles-list"></ul>
+    <h3 class="h3">The three main segments</h3>
+    <ul class="grid rise" id="segs"></ul>
+    <h3 class="h3">The Mixed Bag session</h3>
+    <ul class="grid rise" id="mix"></ul>
+    <h3 class="h3">The JIG team: Joke, Idiom, Greeter</h3>
+    <ul class="grid rise" id="jig"></ul>
+    <h3 class="h3">The Tag Team: Timer, Ah-Counter, Grammarian</h3>
+    <ul class="grid rise" id="tag"></ul>
+  </section>
+  <section id="contact" class="rv">
+    <div class="contact">
+      <h2>Join us</h2>
+      <p>Visitors are welcome at any meeting. Get in touch and we will share the next date.</p>
+      <p>Phone: <a class="ig" href="tel:+919444167262">+91 94441 67262</a> · Instagram: <a class="ig" href="https://www.instagram.com/jsc_juniorspeakersclub/" target="_blank" rel="noopener">@jsc_juniorspeakersclub</a> · YouTube: <a class="ig" href="https://www.youtube.com/@JuniorSpeakersClub" target="_blank" rel="noopener">@JuniorSpeakersClub</a></p>
+      <a class="btn" href="#meetings">See meeting details</a>
+    </div>
+  </section>
+</main>
+<section class="wrap credits rv" id="created-by">
+  <h2>Created by</h2>
+  <p class="sub">July to December EXCOM Members 2026</p>
+  <ul class="chips">
+    <li>Ronak</li><li>Sanvica</li><li>Samrudh</li><li>Dharmik</li><li>Shivaram</li>
+    <li>Shruti Priya</li><li>Jashwanth</li><li>Lakshmi Akshay Kumar</li><li>Liya Sen</li><li>Lakshmi Narayana</li>
+    <li>Raghav</li><li>Mithilesh</li><li>Charish</li><li>Sahasra</li>
+  </ul>
+</section>
+<footer>Junior Speakers Club is a Toastmasters initiative. Toastmasters International was founded by Dr. Ralph C. Smedley.</footer>
+<script>
+document.documentElement.classList.add('js');
+var cols=['#e4572e','#17bebb','#7b4bff','#d98e04','#2f9e44','#c2255c','#1c7ed6'];
+var vals=[['R','Respect','We listen to every speaker and value every voice.','#e4572e','#fff'],
+['I','Integrity','We are honest and keep our word.','#17bebb','#10243a'],
+['S','Service','We help each other and our club grow.','#ffc914','#2a2100'],
+['E','Excellence','We aim to do our best and keep improving.','#7b4bff','#fff']];
+document.getElementById('rise').innerHTML=vals.map(function(v){
+ return '<li><button style="--c:'+v[3]+';--t:'+v[4]+'" aria-expanded="false"><span class="l">'+v[0]+'</span><b>'+v[1]+'</b><span class="d">'+v[2]+'</span></button></li>';}).join('');
+document.querySelectorAll('#rise button').forEach(function(b){b.onclick=function(){
+ var o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);};});
+var offs=[['President','Ronak and Sanvica','Leads the club, guides the team and keeps everyone working towards the club goals.'],
+['Vice President Education','Samrudh and Dharmik','Plans the speaking program, schedules speeches and meeting roles, and helps members progress.'],
+['Vice President Membership','Shivaram and Shruti Priya','Welcomes guests and new members, and keeps current members happy and active.'],
+['Vice President Public Relations','Jashwanth and Lakshmi Akshay Kumar','Spreads the word about the club through social media, posters and events.'],
+['Secretary','Liya Sen and Lakshmi Narayana','Keeps the meeting records, minutes and member details in order.'],
+['Treasurer','Raghav','Looks after the club money, including fees, budget and expenses.'],
+['Sergeant at Arms','Mithilesh, Charish and Sahasra','Sets up the meeting room, greets guests and keeps things running smoothly.']];
+document.getElementById('officers-list').innerHTML=offs.map(function(o,i){
+ return '<li class="card off"><button aria-expanded="false"><span class="av" style="--c:'+cols[i%cols.length]+'">'+o[1].charAt(0)+'</span><b>'+o[0]+'</b>'+o[1]+'<span class="d">'+o[2]+'</span></button></li>';}).join('');
+document.querySelectorAll('#officers-list button').forEach(function(b){b.onclick=function(){
+ var o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);};});
+var roles=[['Presiding Officer','Opens the meeting, welcomes everyone, introduces the Gavelier of the Day and officially closes the session.','<svg viewBox="0 0 64 64" width="36" height="36" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="Gavel"><g transform="rotate(40 32 32)"><rect x="14" y="8" width="36" height="14" rx="3"/><line x1="32" y1="22" x2="32" y2="54"/></g><rect x="8" y="56" width="34" height="5" rx="2" stroke="none"/></svg>'],
+['Gavelier of the Day','The host of the meeting. Introduces each speaker, keeps the program flowing and sets a warm mood.','🎙️'],
+['Table Topics Master','Runs the surprise speaking segment by asking questions and calling members to answer on the spot.','❓'],
+['General Evaluator','Leads the evaluation team and gives feedback on the whole meeting, not just the speeches.','🔎']];
+document.getElementById('roles-list').innerHTML=roles.map(function(r,i){
+ return '<li class="card off"><button aria-expanded="false"><span class="av" style="--c:'+cols[i%cols.length]+'">'+r[2]+'</span><b>'+r[0]+'</b><span class="d">'+r[1]+'</span></button></li>';}).join('');
+var segs=[['Prepared Speeches','Members give a speech they have planned and practised, working on structure, voice and body language.','🎤','#1c7ed6','#fff'],
+['Table Topics','Impromptu speaking. You get a surprise question and answer it on the spot, which builds quick thinking.','🎲','#f08c00','#1d1300'],
+['Evaluation','Each speaker gets kind, useful feedback on what went well and what to improve next time.','💬','#2f9e44','#fff']];
+document.getElementById('segs').innerHTML=segs.map(function(s){
+ return '<li><button style="--c:'+s[3]+';--t:'+s[4]+'" aria-expanded="false"><span class="l">'+s[2]+'</span><b>'+s[0]+'</b><span class="d">'+s[1]+'</span></button></li>';}).join('');
+function cards(id,a){document.getElementById(id).innerHTML=a.map(function(s){
+ return '<li><button style="--c:'+s[3]+';--t:'+s[4]+'" aria-expanded="false"><span class="l">'+s[2]+'</span><b>'+s[0]+'</b><span class="d">'+s[1]+'</span></button></li>';}).join('');}
+cards('mix',[['Word Review Master','Shares new words with the club, with their meanings, and reviews them so everyone adds to their vocabulary.','🔤','#d6336c','#fff'],
+['Book Review Master','Talks about a new book, what it is about and why it is worth reading.','📕','#7048e8','#fff'],
+['Quiz Master (Chocolate Master)','Asks questions at the end to check if everyone was paying attention. Right answers may win a chocolate!','🍫','#6f4a2e','#fff']]);
+cards('jig',[['Joke Master','Starts the meeting with jokes so that everyone feels relaxed and full of energy.','😂','#f59f00','#1d1300'],
+['Idiom Master','Introduces a set of idioms with their meanings, so members can use them in their speaking.','💡','#087f5b','#fff'],
+['Greeter','Welcomes everyone and takes attendance, a bit like the class teacher of the meeting.','👋','#1971c2','#fff']]);
+cards('tag',[['Timer','Keeps track of how long each speaker talks and shows green, yellow and red cards as time runs out.','⏱️','#e03131','#fff'],
+['Ah-Counter','Counts filler words such as um and ah, so speakers can learn to pause instead.','🔢','#0b7285','#fff'],
+['Grammarian','Listens to the language used, shares the word of the day and notes great phrases and mistakes.','📖','#5f3dc4','#fff']]);
+document.querySelectorAll('#roles-list button, #segs button, #mix button, #jig button, #tag button').forEach(function(b){b.onclick=function(){
+ var o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);};});
+var words=['speak','lead','inspire','grow'],wi=0,w=document.getElementById('word');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){
+ w.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;w.textContent=words[wi];w.classList.remove('out');},300);},2200);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(s){io.observe(s);});
+</script>
+</body>
+</html>
